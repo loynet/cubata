@@ -1,0 +1,233 @@
+---
+source: tests/golden.rs
+expression: output
+---
+=== about.html ===
+<!DOCTYPE html>
+<html>
+<head>
+<title>About</title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta charset="UTF-8">
+<link href="./style/theme.css" media="all" rel="stylesheet" type="text/css">
+</head>
+<body>
+<div id="container">
+<header id="header">
+
+<nav><a href="./index.html">Home</a> <rss><a href="./feed.xml">RSS</a></rss></nav>
+</header>
+<article id="content">
+
+<h2>About</h2>
+<pre>    keep indentation
+      deeper
+  </pre>
+<textarea>  keep this too</textarea>
+</article>
+<footer id="footer">
+
+<footer>End of page.</footer>
+</footer>
+</div>
+</body>
+</html>
+=== archive.html ===
+<!DOCTYPE html>
+<html>
+<head>
+<title>Archive</title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta charset="UTF-8">
+<link href="./style/theme.css" media="all" rel="stylesheet" type="text/css">
+</head>
+<body>
+<div id="container">
+<header id="header">
+
+<nav><a href="./index.html">Home</a> <rss><a href="./feed.xml">RSS</a></rss></nav>
+</header>
+<article id="content">
+<h1><a aria-hidden="true" class="anchor" href="#archive" id="archive"></a>Archive</h1>
+<p><div id="postlistdiv">
+<h3>2025</h3>
+<ul>
+<li>02-01-2025 <a href="./posts/02-01-2025-second.html">» Exact Second Title</a></li>
+</ul>
+<h3>2024</h3>
+<ul>
+<li>31-12-2024 <a href="./posts/31-12-2024-first.html">» First</a></li>
+</ul>
+</div>
+</p>
+</article>
+<footer id="footer">
+
+<footer>End of page.</footer>
+</footer>
+</div>
+</body>
+</html>
+=== feed.xml ===
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+	<title>Fixture Site</title>
+	<description>Fixture posts</description>
+	<link>https://example.com/</link>
+	<atom:link href="https://example.com/feed.xml" rel="self"></atom:link>
+	<language>en</language>
+	<lastBuildDate>BUILD_TIME</lastBuildDate>
+	<ttl>1440</ttl>
+
+	<item>
+		<title>Exact Second Title</title>
+		<description><![CDATA[<p><a href="/about.html">Read about the site</a>.</p>
+<pre lang="rust"><code>fn main() {
+    println!("hello");
+}
+</code></pre>
+<style>p { color: red; }</style>]]></description>
+		<link>https://example.com/posts/02-01-2025-second.html</link>
+		<pubDate>Thu, 02 Jan 2025 00:00:00 +0000</pubDate>
+	</item>
+
+	<item>
+		<title>First</title>
+		<description><![CDATA[<p>The first post, with <strong>bold text</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>]]></description>
+		<link>https://example.com/posts/31-12-2024-first.html</link>
+		<pubDate>Tue, 31 Dec 2024 00:00:00 +0000</pubDate>
+	</item>
+
+</channel>
+</rss>
+=== images/badge.svg ===
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><rect width="16" height="16" fill="#245"/></svg>
+=== index.html ===
+<!DOCTYPE html>
+<html>
+<head>
+<title>Index</title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta charset="UTF-8">
+<link href="./style/theme.css" media="all" rel="stylesheet" type="text/css">
+</head>
+<body>
+<div id="container">
+<header id="header">
+
+<nav><a href="./index.html">Home</a> <rss><a href="./feed.xml">RSS</a></rss></nav>
+</header>
+<article id="content">
+<h1><a aria-hidden="true" class="anchor" href="#welcome" id="welcome"></a>Welcome</h1>
+<p><a href="/about.html">About</a> and <a href="/archive.html">the archive</a>.</p>
+<p><img alt="Badge" src="./images/badge.svg" /></p>
+<p><span data-raw="yes">Raw HTML survives.</span></p>
+<p><div id="postlistdiv">
+<ul>
+<li>02-01-2025 <a href="./posts/02-01-2025-second.html">» Exact Second Title</a></li>
+<li class="moreposts"><a href="./archive.html">+++</a></li>
+</ul>
+</div>
+</p>
+</article>
+<footer id="footer">
+
+<footer>End of page.</footer>
+</footer>
+</div>
+</body>
+</html>
+=== posts/02-01-2025-second.html ===
+<!DOCTYPE html>
+<html>
+<head>
+<title>Exact Second Title</title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta charset="UTF-8">
+<link href="../style/theme.css" media="all" rel="stylesheet" type="text/css">
+</head>
+<body>
+<div id="container">
+<header id="header">
+
+<nav><a href="../index.html">Home</a> <rss><a href="../feed.xml">RSS</a></rss></nav>
+</header>
+<article id="content">
+<h1>Exact Second Title</h1>
+<h4>2 janeiro 2025</h4>
+<p><a href="/about.html">Read about the site</a>.</p>
+<pre lang="rust"><code>fn main() {
+    println!(&quot;hello&quot;);
+}
+</code></pre>
+<style>p { color: red; }</style>
+<nav id="nextprev"><a href="./31-12-2024-first.html">« Anterior</a> | <a href="../index.html">Início</a></nav>
+</article>
+<footer id="footer">
+
+<footer>End of page.</footer>
+</footer>
+</div>
+</body>
+</html>
+=== posts/31-12-2024-first.html ===
+<!DOCTYPE html>
+<html>
+<head>
+<title>First</title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta charset="UTF-8">
+<link href="../style/theme.css" media="all" rel="stylesheet" type="text/css">
+</head>
+<body>
+<div id="container">
+<header id="header">
+
+<nav><a href="../index.html">Home</a> <rss><a href="../feed.xml">RSS</a></rss></nav>
+</header>
+<article id="content">
+<h1>First</h1>
+<h4>31 dezembro 2024</h4>
+<p>The first post, with <strong>bold text</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<nav id="nextprev"><a href="../index.html">Início</a> | <a href="./02-01-2025-second.html">Próximo »</a></nav>
+</article>
+<footer id="footer">
+
+<footer>End of page.</footer>
+</footer>
+</div>
+</body>
+</html>
+=== style/style.css ===
+body { margin: 0; }
+=== style/theme.css ===
+body { color: #222; background: #fff; }

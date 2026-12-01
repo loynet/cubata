@@ -1,3 +1,4 @@
 /target/
 *-built/
 .DS_Store
+*.snap.new

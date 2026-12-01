@@ -248,8 +248,9 @@ cargo run -- ./my-site
 
 Run the suite with `cargo test`. Unit tests sit next to each module; the end-to-end build tests
 (which assemble throwaway cubata directories and inspect the `*-built` result) are in
-`src/build.rs`. There is no CI yet. For changes that affect generated markup, still build a sample
-cubata and eyeball the output. Detailed behavioural rules and conventions live in
+`src/build.rs`. Fork-only GitHub Actions uses each runner’s default Rust/Cargo toolchain to test on Linux,
+macOS, and Windows, and checks formatting, Clippy, and dependencies. For changes that affect generated markup,
+also build a sample cubata and inspect the output. Detailed behavioural rules and conventions live in
 [AGENTS.md](AGENTS.md); treat output naming, stdout wording, and the `///`-annotated functions as a
 contract rather than incidental code.
 
@@ -267,3 +268,40 @@ License approval needs a project license and an explicit license policy first.
 The newer `comrak` and `reqwest` major versions need separate review because they change
 heading markup and TLS configuration, respectively. Their current versions are retained;
 unused Markdown and HTML-parser default features are disabled.
+
+
+### Golden-site tests
+
+`cargo test --test golden` builds the fixture in `tests/fixtures/site/` and compares
+its generated pages, feed, stylesheets, and image against a checked-in snapshot.
+The comparison normalizes line endings, HTML attribute order, and the RSS build
+time. It preserves text, links, element order, and preformatted indentation.
+
+Intentional output changes produce a `.snap.new` file. Install the review tool
+with `cargo install cargo-insta --locked`, then run `cargo insta review` to inspect
+and accept the changes. Review the snapshot diff before committing it; CI never
+updates snapshots automatically.
+
+### Fork-only CI and upstream contributions
+
+The workflow and golden-test infrastructure are maintained on `loynet/cubata`'s
+`main` branch. Pushes to that branch, including merges, run the full pipeline.
+Manual runs are available, and a weekly schedule runs dependency checks only.
+GitHub Actions must be enabled on the fork; no publishing credentials are needed.
+Jobs are restricted to `loynet/cubata`.
+
+Create upstream contribution branches from `upstream/main`, rather than the
+fork's `main`, so fork-only CI commits stay out of upstream pull requests:
+
+```sh
+git fetch upstream
+git switch -c loynet/change-name upstream/main
+# Make and commit the contribution.
+git push -u origin loynet/change-name
+```
+
+Open the upstream pull request from that contribution branch. To run the fork's
+pipeline against the change, merge the same branch into the fork's `main` and
+push `main` to `origin`. This does not add fork-only commits to the contribution
+branch. When updating the fork from upstream, merge `upstream/main` into the
+fork's `main` so its CI commits are retained.
